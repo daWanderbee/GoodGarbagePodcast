@@ -88,6 +88,13 @@ export function stripEpisodeNumber(title: string) {
  */
 const isRoundup = (title: string) => /^around the world of packaging\b/i.test(title.trim());
 
+/**
+ * "The Dump", the monthly mythbusting segment Ved co-hosts with Peter Wells. Its "#1" counts
+ * Dump episodes, not the show's, so read as the show number it put "Episode 1" on the latest
+ * card. "with Ved & Peter" names the hosts, not a guest.
+ */
+const isDump = (title: string) => /^the dump\b/i.test(stripEpisodeNumber(title));
+
 /** Guest name lives in the title: "… with Jane Doe", "… | Jane Doe on X", "… featuring Jane Doe". */
 function guestFrom(title: string) {
   // "… with Sian Sutherland Part 2" — the part number belongs to the episode, not the
@@ -389,12 +396,13 @@ export function parseFeed(xml: string, extraVideos: YoutubeVideo[] = [], appleEp
       const html = tag(item, "description");
       const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       const published = new Date(tag(item, "pubDate"));
-      const guest = isRoundup(title) ? "" : guestFrom(title);
+      const segment = isRoundup(title) || isDump(title);
+      const guest = segment ? "" : guestFrom(title);
       const clean = stripEpisodeNumber(title);
       const iso = Number.isNaN(published.valueOf()) ? "" : published.toISOString().slice(0, 10);
       const yt = matchYoutube(clean, iso, videos, episodeNumber(title), guest);
       return {
-        ep: episodeNumber(title),
+        ep: isDump(title) ? 0 : episodeNumber(title),
         id: slug(clean),
         title: clean,
         description: text.length > 260 ? text.slice(0, 257).replace(/\s+\S*$/, "") + "…" : text,

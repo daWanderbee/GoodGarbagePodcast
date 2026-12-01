@@ -32,6 +32,13 @@ test("unnumbered episodes get ep 0 rather than an invented number", () => {
   assert.equal(e.ep, 0);
 });
 
+test("The Dump's own #1 is not the show's episode 1, and its hosts are not a guest", () => {
+  const [e] = parseFeed(`<rss>${item("#1 The Dump: Mythbusting with Ved & Peter")}</rss>`);
+  assert.equal(e.ep, 0);
+  assert.equal(e.guest, "");
+  assert.equal(e.title, "The Dump: Mythbusting with Ved & Peter");
+});
+
 test("ids stay unique when repeat segments share a title", () => {
   const xml = `<rss>${item("Around the World of Packaging with Alex Moore")}${item(
     "Around the World of Packaging with Alex Moore"
