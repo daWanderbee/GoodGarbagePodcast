@@ -9,12 +9,12 @@ import { LatestPodcastCard } from "./ui/LatestPodcastCard";
 import { watchUrl, type Episode } from "@/lib/feed";
 
 interface HeroProps {
-  episodes: Episode[];
+  latest: Episode;
   rawScroll: MotionValue<number>;
   smoothScroll: MotionValue<number>;
 }
 
-export function Hero({ rawScroll, smoothScroll, episodes }: HeroProps) {
+export function Hero({ rawScroll, smoothScroll, latest }: HeroProps) {
   // Parallax scene: each depth plane rises AND scales up as you scroll
   // (deeper = slower + smaller growth, foreground = faster + larger growth)
   // Zoom completes within the first viewport (~0.16 of page scroll), since the
@@ -64,7 +64,7 @@ export function Hero({ rawScroll, smoothScroll, episodes }: HeroProps) {
           <div className="pointer-events-auto flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3.5 sm:gap-4 w-full max-w-sm sm:max-w-none mx-auto lg:mx-0">
             <PodcastButton
               episodeName="Listen Now"
-              href={watchUrl(episodes[0])}
+              href={watchUrl(latest)}
               className="!h-13 sm:!h-14 md:!h-15 px-6 sm:px-7 w-full sm:w-auto justify-center shrink-0 shadow-2xl transition-all hover:scale-[1.03]"
             />
 
@@ -112,7 +112,7 @@ export function Hero({ rawScroll, smoothScroll, episodes }: HeroProps) {
 
 
       {/* DESKTOP: latest episode card, vertically centered, pulled in toward the text */}
-      <LatestPodcastCard latest={episodes[0]} className="pointer-events-auto hidden lg:block absolute right-[13%] top-1/2 -translate-y-1/2 z-30" />
+      <LatestPodcastCard latest={latest}className="pointer-events-auto hidden lg:block absolute right-[13%] top-1/2 -translate-y-1/2 z-30" />
 
       {/* Simplified Static Scroll Indicator */}
       <div className="absolute bottom-6 left-1/2 -translate-x-1/2 lg:left-12 lg:translate-x-0 z-30 hidden lg:flex flex-col items-center lg:items-start gap-2">

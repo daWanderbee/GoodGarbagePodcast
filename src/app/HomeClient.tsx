@@ -12,7 +12,9 @@ import { Footer } from "@/components/Footer";
 import type { Episode } from "@/lib/feed";
 
 export function HomeClient({ episodes }: { episodes: Episode[] }) {
-  const latest = episodes[0];
+  // Newest full episode, not the newest upload: The Dump and the monthly round-ups (ep 0)
+  // are segments, and a segment on the "Latest Episode" card reads as the show's latest.
+  const latest = episodes.find((e) => e.ep > 0) ?? episodes[0];
   const { scrollYProgress: rawScroll } = useScroll();
 
   // Create a smoothed scroll progress for parallax elements (inertia effect)
@@ -31,7 +33,7 @@ export function HomeClient({ episodes }: { episodes: Episode[] }) {
         <Hero
           rawScroll={rawScroll}
           smoothScroll={smoothScroll}
-          episodes={episodes}
+          latest={latest}
         />
       </div>
 
