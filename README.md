@@ -162,7 +162,7 @@ Checks: `node --test --experimental-strip-types src/lib/feed.test.mts src/lib/co
 ## Guest portraits
 
 `/guests` shows real headshots, cropped out of each episode's YouTube thumbnail and
-committed to `public/images/guests/<videoId>.jpg` (32 portraits, ~700 KB).
+committed to `public/images/guests/<videoId>.jpg` (37 portraits).
 
 There is no headshot source anywhere in this tree, and the thumbnails are the only place
 the guests' faces appear. That makes the crop box the risky part: the show has used four

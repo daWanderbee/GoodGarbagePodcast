@@ -18,6 +18,7 @@
 #   B  cream speech-bubble card, guest in a circle on the LEFT, name label beneath
 #   C  studio cut-out, guest LEFT full-body, Ved right in red
 #   D  teal wedge split, Ved LEFT, guest RIGHT, both names in a strip
+#   DU same as D, for the guests who sit high in their webcam frame
 param(
   [string]$Map = ".crops.csv",
   [string]$InDir = ".thumbs",
@@ -40,6 +41,7 @@ $BOX = @{
   B  = @(60, 283, 315, 315)
   C  = @(35, 105, 300, 300)
   D  = @(860, 175, 420, 420)
+  DU = @(860, 100, 420, 420)
 }
 
 $encoder = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq "image/jpeg" }
