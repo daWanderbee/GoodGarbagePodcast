@@ -74,10 +74,10 @@ export function NewsletterForm({ onDone }: { onDone?: () => void }) {
 
       <div className="space-y-2">
         <h3 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight leading-snug">
-          Subscribe for Newsletter
+          Subscribe to our Newsletter
         </h3>
         <p className="text-xs sm:text-sm text-white/85 font-sans leading-relaxed">
-          Get regular updates on our latest podcast episodes, biomaterials, and conversations with circular pioneers.
+          Join us for a trip Around the World of Packaging every month!
         </p>
       </div>
 

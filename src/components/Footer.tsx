@@ -31,6 +31,7 @@ const LISTEN: { name: string; href: string; icon: React.ReactNode }[] = [
 const EXPLORE: { name: string; href: string }[] = [
   { name: "Episodes", href: "/episodes" },
   { name: "Guests", href: "/guests" },
+  { name: "Partners", href: "/partners" },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];

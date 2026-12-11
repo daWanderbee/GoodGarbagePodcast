@@ -3,6 +3,7 @@
 import { motion, useScroll, useSpring, useTransform } from "framer-motion";
 import { Hero } from "@/components/Hero";
 import { LatestEpisode } from "@/components/LatestEpisode";
+import { PartnerPyramid } from "@/components/PartnerPyramid";
 import { ScrollingMarquee } from "@/components/ScrollingMarquee";
 import { AboutPodcast } from "@/components/AboutPodcast";
 import { PlatformLinks } from "@/components/PlatformLinks";
@@ -40,6 +41,7 @@ export function HomeClient({ episodes }: { episodes: Episode[] }) {
       {/* 2. Content Stack: starts one screen down, then slides over the fixed Hero */}
       <div className="relative z-10 mt-[100svh]">
         {/* The sections now slide directly over the fixed Hero */}
+        <PartnerPyramid />
         <LatestEpisode latest={latest} />
         <ScrollingMarquee />
         <CollaborationCTA />

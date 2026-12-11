@@ -11,7 +11,7 @@ export function LatestEpisode({ latest }: { latest: Episode }) {
   const tail = rest.join(" ").trim();
 
   return (
-    <section className="relative w-full py-24 md:py-32 bg-[#d4eedf] flex items-center justify-center p-6 md:p-12 overflow-hidden rounded-t-[40px] md:rounded-t-[80px] -mt-12 md:-mt-20 z-[30]">
+    <section className="relative w-full py-24 md:py-32 bg-[#d4eedf] flex items-center justify-center p-6 md:p-12 overflow-hidden z-[30]">
       <div className="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center text-[#038f90]">
 
         {/* Left Side: Large Title and Featured Image */}

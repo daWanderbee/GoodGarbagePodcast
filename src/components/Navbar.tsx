@@ -14,6 +14,7 @@ const navLinks = [
   { name: "Episodes", href: "/episodes" },
   { name: "About", href: "/about" },
   { name: "Guests", href: "/guests" },
+  { name: "Partners", href: "/partners" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -85,21 +86,21 @@ export function Navbar() {
       </div>
 
       {/* CTA Button & Mobile Trigger */}
-      <div className="flex items-center gap-2 md:gap-3 pointer-events-auto">
+      <div className="flex items-center gap-1.5 md:gap-3 pointer-events-auto">
         <Button
           onClick={() => setNewsletterOpen(true)}
           variant="glass"
-          className={`hidden sm:flex items-center gap-1.5 md:gap-2 !py-1.5 !px-3 md:!py-2 md:!px-4 !text-[9px] md:!text-xs h-7 md:h-9 lg:h-10 border-current font-black whitespace-nowrap transition-all duration-300 shadow-md hover:scale-105 ${textColorClass} ${borderColorClass}`}
+          className={`max-sm:!hidden sm:flex items-center gap-1.5 md:gap-2 !py-1.5 !px-2.5 md:!py-2 md:!px-4 !text-[9px] md:!text-xs h-7 md:h-9 lg:h-10 border-current font-black whitespace-nowrap transition-all duration-300 shadow-md hover:scale-105 ${textColorClass} ${borderColorClass}`}
         >
-          <span>Subscribe for Newsletter</span>
+          <span>Our Newsletter</span>
         </Button>
 
         <Link href="/contact">
           <Button
             variant="glass"
-            className={`flex items-center gap-1.5 md:gap-2 !py-1.5 !px-3 md:!py-2 md:!px-4 !text-[9px] md:!text-xs h-7 md:h-9 lg:h-10 border-current font-black whitespace-nowrap transition-all duration-300 shadow-md hover:scale-105 ${textColorClass} ${borderColorClass}`}
+            className={`flex items-center gap-1.5 md:gap-2 !py-1.5 !px-2.5 md:!py-2 md:!px-4 !text-[9px] md:!text-xs h-7 md:h-9 lg:h-10 border-current font-black whitespace-nowrap transition-all duration-300 shadow-md hover:scale-105 ${textColorClass} ${borderColorClass}`}
           >
-            <span>Collaborate with Our Team</span>
+            <span>Collaborate</span>
           </Button>
         </Link>
         
@@ -169,8 +170,8 @@ export function Navbar() {
             <div className="mt-auto px-6 py-8 border-t border-white/15">
               <div className="grid grid-cols-2 gap-2">
                 <Link href="/contact" onClick={() => setMenuOpen(false)} className="w-full">
-                  <Button variant="glass" className="w-full flex items-center justify-center !text-white border-white/40 !h-12 !text-[9px] sm:!text-[10px] font-black uppercase tracking-wider shadow-xl hover:bg-white/10 text-center !px-2 leading-tight">
-                    Collaborate with Our Team
+                  <Button variant="glass" className="w-full flex items-center justify-center !text-white border-white/40 !h-11 !text-[9px] min-[380px]:!text-[10px] font-black uppercase tracking-wide whitespace-nowrap shadow-xl hover:bg-white/10 text-center !px-2 leading-tight">
+                    Collaborate
                   </Button>
                 </Link>
                 <Button 
@@ -179,9 +180,9 @@ export function Navbar() {
                     setNewsletterOpen(true);
                   }}
                   variant="glass" 
-                  className="w-full flex items-center justify-center !text-white border-white/40 !h-12 !text-[9px] sm:!text-[10px] font-black uppercase tracking-wider shadow-xl hover:bg-white/10 text-center !px-2 leading-tight"
+                  className="w-full flex items-center justify-center !text-white border-white/40 !h-11 !text-[9px] min-[380px]:!text-[10px] font-black uppercase tracking-wide whitespace-nowrap shadow-xl hover:bg-white/10 text-center !px-2 leading-tight"
                 >
-                  Subscribe for Newsletter
+                  Our Newsletter
                 </Button>
               </div>
               <p className="mt-5 flex items-center gap-2 text-[10px] uppercase font-bold tracking-[0.25em] text-white/50">
